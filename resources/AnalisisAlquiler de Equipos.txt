@@ -1,0 +1,130 @@
+Identificación del Contexto
+El módulo de préstamos de un colectivo audiovisual (clase mayor: MModuloPrestamo) procesa en flujo los contratos de alquiler diario de equipos (clase menor base: MContrato), de los cuales se registra el código del equipo (string) y la cantidad de días de alquiler (number), sobre un seguro básico obligatorio de $5.00 por contrato. 
+Mediante herencia («Es-un») y polimorfismo, se especializan tres tipos de contratos: 
+    • Accesorio Estándar (MEstandar): tarifa de $4.00/día más seguro básico ($5.00); depósito de garantía del 20% sobre el monto del contrato.
+    • Cámara Mirrorless / Cine (MCamara): tarifa de $18.00/día más seguro básico ($5.00); si incluye juego de lentes prime (accesorioLentes = true), suma $7.00/día adicional ($25.00/día). Depósito de garantía del 50% sobre el monto del contrato.
+    • Dron con Cámara 4K (MDron): tarifa de $22.00/día más seguro básico ($5.00); si posee licencia de vuelo certificada (licenciaVuelo = true), aplica un 15% de descuento sobre el costo diario del dron ($18.70/día) sin alterar el seguro básico. Depósito de garantía del 80% sobre el monto del contrato. 
+
+📷 ALQUILER DE EQUIPOS FOTOGRÁFICOS Y DRONES
+📋 PASO 1: TABULACIÓN DE DATOS (CORRIDA EN FRÍO) 
+Código 	Dia de Alquiler 	Tipo 	Accesorio Lentes 	Licencia Vuelo 	Monto Alquiler	Deposito Garantia 	Acum. Alquiler 	Acum. Depósito 	Acum. Días / Cont. 
+EQ1 	2	Cámara 	Sí 	— 	$55.00 (18+7)×2 + 5 	$27.50 55.00 × 0.50 	$55.00 	$27.50 	2 / 1 
+EQ2	3	Dron 	— 	Sí 	$61.10 (22×0.85)×3 + 5 	$48.88 61.10 × 0.80 	$116.10 	$76.38 	5 / 2 
+EQ3	2	Estándar 	— 	— 	$13.00 (4×2) + 5 	$2.60 13.00 × 0.20$ 	$129.10 	$78.98 	7 / 3 
+EQ4	1	Dron 	— 	No 	$27.00 (22×1) + 5 	$21.60 27.00 × 0.80 	$156.10 	$100.58 	8 / 4 
+
+    • Ingreso total por alquileres: $156.10 (55.00 + 61.10 + 13.00 + 27.00)
+    • Total en depósitos de garantía: $100.58 (27.50 + 48.88 + 2.60 + 21.60)
+    • Promedio de días de alquiler: 2.00 días (8 / 4) 
+🎯 Paso 2: Identificación de Requerimientos
+    • R1. Monto de alquiler por contrato -> montoAlquiler() ($55.00, $61.10, $13.00, $27.00)
+    • R2. Depósito de garantía por contrato -> depositoGarantia() ($27.50, $48.88, $2.60, $21.60)
+    • R3. Ingreso total por alquileres -> totalIngresoAlquiler() ($156.10)
+    • R4. Total retenido en depósitos de garantía -> totalDepositosGarantia() ($100.58)
+    • R5. Promedio de días de alquiler -> promedioDiasAlquiler() (2.00 días)
+
+📐PASO 3: DISEÑO DE CLASES (UML) Y LÓGICA DE MÉTODOS 
+MModuloPrestamo (Clase Mayor)
+Atributos:
+- acumAlquiler : number = 0
+- acumGarantia : number = 0
+- acumDias : number = 0
+- cntContratos : number = 0
+Metodos:
++ constructor()
++ procesarContrato(c: MContrato) : void  (*7) -> procesa MContrato
++ totalIngresoAlquiler() : number        (*8)
++ totalDepositosGarantia() : number      (*8)
++ promedioDiasAlquiler() : number        (*8)
+
+MContrato (Clase Menor Base)
+Atributos:
+# _codigo : string
+# _diasAlquiler : number
+# _seguroBasico : number = 5
+Metodos:
++ constructor(c: string, d: number)
++ get codigo() : string
++ get diasAlquiler() : number
++ get seguroBasico() : number
++ tarifaDiaria() : number                (*1)
++ montoAlquiler() : number               (*2)
++ depositoGarantia() : number            (*3)
+
+MEstandar (Subclase) -- extends (Es-un) --> MContrato
+Atributos:
+(Atributos heredados)
+Metodos:
++ constructor(c, d)
++ override tarifaDiaria() : number       (*4)
++ override depositoGarantia() : number    (*4)
+
+MCamara (Subclase) -- extends (Es-un) --> MContrato
+Atributos:
+- _accesorioLentes : boolean
+Metodos:
++ constructor(c, d, accesorioLentes)
++ get/set accesorioLentes : boolean
++ override tarifaDiaria() : number       (*5)
++ override depositoGarantia() : number    (*5)
+
+MDron (Subclase) -- extends (Es-un) --> MContrato
+Atributos:
+- _licenciaVuelo : boolean
+Metodos:
++ constructor(c, d, licenciaVuelo)
++ get/set licenciaVuelo : boolean
++ override tarifaDiaria() : number       (*6)
++ override depositoGarantia() : number    (*6) 
+
+Paso 5: Abstracción de la Lógica de Métodos (*1 al *8) 
+(*1) MContrato.tarifaDiaria() : number
+    RETORNAR 0
+
+(*2) MContrato.montoAlquiler() : number
+    RETORNAR seguroBasico + (tarifaDiaria() * diasAlquiler)
+
+(*3) MContrato.depositoGarantia() : number
+    RETORNAR 0
+
+(*4) MEstandar (extiende MContrato)
+    override tarifaDiaria() : number
+        RETORNAR 4
+
+    override depositoGarantia() : number
+        RETORNAR montoAlquiler() * 0.20
+
+(*5) MCamara (extiende MContrato)
+    override tarifaDiaria() : number
+        extraLentes = accesorioLentes ? 7 : 0
+        RETORNAR 18 + extraLentes
+
+    override depositoGarantia() : number
+        RETORNAR montoAlquiler() * 0.50
+
+(*6) MDron (extiende MContrato)
+    override tarifaDiaria() : number
+        tarifaDron = licenciaVuelo ? (22 * 0.85) : 22
+        RETORNAR tarifaDron
+
+    override depositoGarantia() : number
+        RETORNAR montoAlquiler() * 0.80
+
+(*7) MModuloPrestamo.procesarContrato(c: MContrato) : void
+    acumAlquiler += c.montoAlquiler()
+    acumGarantia += c.depositoGarantia()
+    acumDias += c.diasAlquiler
+    cntContratos++
+
+(*8) Métodos gerenciales de MModuloPrestamo
+    totalIngresoAlquiler() : number
+        RETORNAR acumAlquiler
+
+    totalDepositosGarantia() : number
+        RETORNAR acumGarantia
+
+    promedioDiasAlquiler() : number
+        SI cntContratos == 0 ENTONCES
+            RETORNAR 0
+        SINO
+            RETORNAR acumDias / cntContratos

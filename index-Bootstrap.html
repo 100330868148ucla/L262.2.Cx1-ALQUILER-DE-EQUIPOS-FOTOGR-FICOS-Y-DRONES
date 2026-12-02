@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alquiler de Equipos Fotográficos y Drones MVC - Bootstrap</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+</head>
+<body class="bg-light">
+    <div class="container py-4" style="max-width: 720px;">
+        <!-- SECCIÓN DE LA VISTA MAYOR -->
+        <section id="body" class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h4 mb-0">Alquiler de Equipos Fotográficos y Drones</h2>
+                    <button id="body_btNuevoContrato" type="button" class="btn btn-primary">
+                        Nuevo Contrato
+                    </button>
+                </div>
+
+                <hr />
+
+                <div class="mb-3">
+                    <div class="fw-semibold mb-1">Contratos procesados:</div>
+                    <div id="body_lblDetalleContrato" class="small text-secondary"></div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <div class="p-3 bg-body-tertiary rounded border">
+                            <div class="text-muted small">Ingreso total por alquileres</div>
+                            <div class="fs-5 fw-bold"><span id="body_lblTotalIngresoAlquiler">$0.00</span></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="p-3 bg-body-tertiary rounded border">
+                            <div class="text-muted small">Total en depósitos de garantía</div>
+                            <div class="fs-5 fw-bold"><span id="body_lblTotalDepositosGarantia">$0.00</span></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="p-3 bg-body-tertiary rounded border">
+                            <div class="text-muted small">Promedio de días de alquiler</div>
+                            <div class="fs-5 fw-bold"><span id="body_lblPromedioDiasAlquiler">0.00 días</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE LA VISTA MENOR (INICIA OCULTA CON hidden) -->
+        <section id="contrato" hidden class="card shadow-sm border-primary">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Procesar Contrato de Alquiler</h5>
+
+                <div class="mb-3">
+                    <label for="contrato_inCodigo" class="form-label">Código de equipo</label>
+                    <input
+                        type="text"
+                        id="contrato_inCodigo"
+                        class="form-control"
+                        placeholder="Ej: EQ1"
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label for="contrato_inDiaAlquiler" class="form-label">Días de alquiler</label>
+                    <input
+                        type="number"
+                        id="contrato_inDiaAlquiler"
+                        class="form-control"
+                        min="0"
+                        value="1"
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label for="contrato_selTipo" class="form-label">Tipo de equipo</label>
+                    <select id="contrato_selTipo" class="form-select">
+                        <option value="Estandar">Estándar</option>
+                        <option value="Camara">Cámara</option>
+                        <option value="Dron">Dron</option>
+                    </select>
+                </div>
+
+                <div id="contrato_divLentes" hidden class="mb-3 form-check">
+                    <input
+                        type="checkbox"
+                        id="contrato_chkLentes"
+                        class="form-check-input"
+                    />
+                    <label for="contrato_chkLentes" class="form-check-label">
+                        Incluye juego de lentes prime (+$7.00/día)
+                    </label>
+                </div>
+
+                <div id="contrato_divLicencia" hidden class="mb-3 form-check">
+                    <input
+                        type="checkbox"
+                        id="contrato_chkLicencia"
+                        class="form-check-input"
+                    />
+                    <label for="contrato_chkLicencia" class="form-check-label">
+                        Posee licencia de vuelo certificada (15% desc. diario)
+                    </label>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <button id="contrato_btCancelar" type="button" class="btn btn-outline-secondary">
+                        Cancelar
+                    </button>
+                    <button id="contrato_btAceptar" type="button" class="btn btn-success">
+                        Aceptar
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SCRIPT MODULAR DE ARRANQUE E INYECCIÓN DE DEPENDENCIAS -->
+    <script type="module">
+        import cModuloPrestamo from "./dist/controllers/cModuloPrestamo.js";
+        import cContrato from "./dist/controllers/cContrato.js";
+        import vModuloPrestamoBootstrap from "./dist/views/vModuloPrestamoBootstrap.js";
+        import vContratoBootstrap from "./dist/views/vContratoBootstrap.js";
+
+        // 1. Instanciación de las Vistas concretas
+        const vistaMayor = new vModuloPrestamoBootstrap();
+        const vistaMenor = new vContratoBootstrap();
+
+        // 2. Inyección en los Controladores
+        const controladorMenor = new cContrato(vistaMenor);
+        new cModuloPrestamo(vistaMayor, controladorMenor);
+    </script>
+</body>
+</html>

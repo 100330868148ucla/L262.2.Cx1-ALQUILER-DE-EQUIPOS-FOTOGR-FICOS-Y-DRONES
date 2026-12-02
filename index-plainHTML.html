@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alquiler de Equipos Fotográficos y Drones MVC</title>
+</head>
+<body>
+    <!-- SECCIÓN DE LA VISTA MAYOR -->
+    <section id="body">
+        <h2>Alquiler de Equipos Fotográficos y Drones</h2>
+        <button id="body_btNuevoContrato" type="button">Nuevo Contrato</button>
+        <hr />
+        <div id="body_lblDetalleContrato"></div>
+        <div>Ingreso total por alquileres: <span id="body_lblTotalIngresoAlquiler">$0.00</span></div>
+        <div>Total en depósitos de garantía: <span id="body_lblTotalDepositosGarantia">$0.00</span></div>
+        <div>Promedio de días de alquiler: <span id="body_lblPromedioDiasAlquiler">0.00 días</span></div>
+    </section>
+
+    <!-- SECCIÓN DE LA VISTA MENOR (INICIA OCULTA CON hidden) -->
+    <section id="contrato" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 360px;">
+        <h5>Procesar Contrato de Alquiler</h5>
+        <div>
+            <label for="contrato_inCodigo">Código de equipo:</label>
+            <input type="text" id="contrato_inCodigo" placeholder="Ej: EQ1" />
+        </div>
+        <div>
+            <label for="contrato_inDiaAlquiler">Días de alquiler:</label>
+            <input type="number" id="contrato_inDiaAlquiler" min="0" value="1" />
+        </div>
+        <div>
+            <label for="contrato_selTipo">Tipo de equipo:</label>
+            <select id="contrato_selTipo">
+                <option value="Estandar">Estándar</option>
+                <option value="Camara">Cámara</option>
+                <option value="Dron">Dron</option>
+            </select>
+        </div>
+        <div id="contrato_divLentes" hidden>
+            <label for="contrato_chkLentes">
+                <input type="checkbox" id="contrato_chkLentes" />
+                Incluye juego de lentes prime (+$7.00/día)
+            </label>
+        </div>
+        <div id="contrato_divLicencia" hidden>
+            <label for="contrato_chkLicencia">
+                <input type="checkbox" id="contrato_chkLicencia" />
+                Posee licencia de vuelo certificada (15% desc. diario)
+            </label>
+        </div>
+        <br />
+        <button id="contrato_btCancelar" type="button">Cancelar</button>
+        <button id="contrato_btAceptar" type="button">Aceptar</button>
+    </section>
+
+    <!-- SCRIPT MODULAR DE ARRANQUE E INYECCIÓN DE DEPENDENCIAS -->
+    <script type="module">
+        import cModuloPrestamo from "./dist/controllers/cModuloPrestamo.js";
+        import cContrato from "./dist/controllers/cContrato.js";
+        import vModuloPrestamoPlain from "./dist/views/vModuloPrestamoPlain.js";
+        import vContratoPlain from "./dist/views/vContratoPlain.js";
+
+        // 1. Instanciación de las Vistas concretas
+        const vistaMayor = new vModuloPrestamoPlain();
+        const vistaMenor = new vContratoPlain();
+
+        // 2. Inyección en los Controladores
+        const controladorMenor = new cContrato(vistaMenor);
+        new cModuloPrestamo(vistaMayor, controladorMenor);
+    </script>
+</body>
+</html>
