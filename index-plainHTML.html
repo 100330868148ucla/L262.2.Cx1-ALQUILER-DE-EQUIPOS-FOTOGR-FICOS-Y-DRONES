@@ -56,16 +56,16 @@
     <!-- SCRIPT MODULAR DE ARRANQUE E INYECCIÓN DE DEPENDENCIAS -->
     <script type="module">
         import cModuloPrestamo from "./dist/controllers/cModuloPrestamo.js";
-        import cContrato from "./dist/controllers/cContrato.js";
+        import cPrestamoEquipo from "./dist/controllers/cPrestamoEquipo.js";
         import vModuloPrestamoPlain from "./dist/views/vModuloPrestamoPlain.js";
-        import vContratoPlain from "./dist/views/vContratoPlain.js";
+        import vPrestamoEquipoPlain from "./dist/views/vPrestamoEquipoPlain.js";
 
         // 1. Instanciación de las Vistas concretas
         const vistaMayor = new vModuloPrestamoPlain();
-        const vistaMenor = new vContratoPlain();
+        const vistaMenor = new vPrestamoEquipoPlain();
 
         // 2. Inyección en los Controladores
-        const controladorMenor = new cContrato(vistaMenor);
+        const controladorMenor = new cPrestamoEquipo(vistaMenor);
         new cModuloPrestamo(vistaMayor, controladorMenor);
     </script>
 </body>

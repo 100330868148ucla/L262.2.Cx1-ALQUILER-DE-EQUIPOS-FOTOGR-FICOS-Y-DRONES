@@ -1,27 +1,27 @@
-import { iContrato } from "../interfaces/iContrato.js";
-import mContrato from "../models/mContrato.js";
-import mEstandar from "../models/mEstandar.js";
+import { iPrestamoEquipo } from "../interfaces/iPrestamoEquipo.js";
+import { mPrestamoEquipo } from "../models/mPrestamoEquipo.js";
+import mAccesorioEstandar from "../models/mAccesorioEstandar.js";
 import mCamara from "../models/mCamara.js";
 import mDron from "../models/mDron.js";
 
-export default class cContrato {
-  private vista: iContrato;
-  private callback!: (contrato: mContrato | null) => void;
+export default class cPrestamoEquipo {
+  private vista: iPrestamoEquipo;
+  private callback: ((contrato: mPrestamoEquipo | null) => void) | null = null;
 
-  constructor(vista: iContrato) {
+  constructor(vista: iPrestamoEquipo) {
     this.vista = vista;
     this.vista.onAceptar(() => this.btAceptarOnClick());
     this.vista.onCancelar(() => this.btCancelarOnClick());
   }
 
-  solicitarContrato(callback: (contrato: mContrato | null) => void): void {
+  solicitarContrato(callback: (contrato: mPrestamoEquipo | null) => void): void {
     this.callback = callback;
     this.vista.mostrar();
   }
 
   private btAceptarOnClick(): void {
     const tipoNormalizado = this.vista.tipo.trim().toLowerCase();
-    let instancia: mContrato;
+    let instancia: mPrestamoEquipo;
 
     if (tipoNormalizado === "camara" || tipoNormalizado === "cámara") {
       instancia = new mCamara(
@@ -36,15 +36,22 @@ export default class cContrato {
         this.vista.licenciaVuelo,
       );
     } else {
-      instancia = new mEstandar(this.vista.codigo, this.vista.diaAlquiler);
+      instancia = new mAccesorioEstandar(
+        this.vista.codigo,
+        this.vista.diaAlquiler,
+      );
     }
 
     this.vista.ocultar();
-    this.callback(instancia);
+    if (this.callback) {
+      this.callback(instancia);
+    }
   }
 
   private btCancelarOnClick(): void {
     this.vista.ocultar();
-    this.callback(null);
+    if (this.callback) {
+      this.callback(null);
+    }
   }
 }

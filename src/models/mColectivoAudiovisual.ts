@@ -1,6 +1,6 @@
-import mContrato from "./mContrato.js";
+import { mPrestamoEquipo } from "./mPrestamoEquipo.js";
 
-export default class mModuloPrestamo {
+export default class mColectivoAudiovisual {
   private acumAlquiler: number = 0;
   private acumGarantia: number = 0;
   private acumDia: number = 0;
@@ -13,7 +13,7 @@ export default class mModuloPrestamo {
     this.cntContrato = 0;
   }
 
-  procesarContrato(sol: mContrato): void {
+  procesarContrato(sol: mPrestamoEquipo): void {
     this.acumAlquiler += sol.montoAlquiler();
     this.acumGarantia += sol.depositoGarantia();
     this.acumDia += sol.diaAlquiler;

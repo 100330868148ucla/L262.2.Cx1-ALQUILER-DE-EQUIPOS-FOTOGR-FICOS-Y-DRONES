@@ -1,6 +1,6 @@
-import { iContrato } from "../interfaces/iContrato.js";
+import { iPrestamoEquipo } from "../interfaces/iPrestamoEquipo.js";
 
-export default class vContratoPlain implements iContrato {
+export default class vPrestamoEquipoPlain implements iPrestamoEquipo {
     private vista: HTMLElement;
     private inCodigo: HTMLInputElement;
     private inDiaAlquiler: HTMLInputElement;

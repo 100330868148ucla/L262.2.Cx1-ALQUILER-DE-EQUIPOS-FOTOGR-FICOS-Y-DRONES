@@ -1,6 +1,7 @@
-export default class mContrato {
+export abstract class mPrestamoEquipo {
   protected _codigo: string = "";
   protected _diaAlquiler: number = 0;
+
   constructor(codigo: string, diaAlquiler: number) {
     this.codigo = codigo;
     this.diaAlquiler = +diaAlquiler;
@@ -26,15 +27,11 @@ export default class mContrato {
   get diaAlquiler(): number {
     return this._diaAlquiler;
   }
-  tarifaDiaria(): number {
-    return 0;
-  }
+
+  abstract tarifaDiaria(): number;
+  abstract depositoGarantia(): number;
 
   montoAlquiler(): number {
     return this._seguroBasico + this.tarifaDiaria() * this.diaAlquiler;
-  }
-
-  depositoGarantia(): number {
-    return 0;
   }
 }

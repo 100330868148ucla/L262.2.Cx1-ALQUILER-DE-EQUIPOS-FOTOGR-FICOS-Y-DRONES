@@ -1,4 +1,4 @@
-export interface iContrato {
+export interface iPrestamoEquipo {
     get codigo(): string;
     get diaAlquiler(): number;
     get tipo(): string;

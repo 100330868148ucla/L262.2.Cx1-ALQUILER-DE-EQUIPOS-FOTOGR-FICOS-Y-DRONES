@@ -1,4 +1,4 @@
-import mEstandar from "../models/mEstandar.js";
+import mAccesorioEstandar from "../models/mAccesorioEstandar.js";
 import mCamara from "../models/mCamara.js";
 import mDron from "../models/mDron.js";
 export default class cContrato {
@@ -23,7 +23,7 @@ export default class cContrato {
             instancia = new mDron(this.vista.codigo, this.vista.diaAlquiler, this.vista.licenciaVuelo);
         }
         else {
-            instancia = new mEstandar(this.vista.codigo, this.vista.diaAlquiler);
+            instancia = new mAccesorioEstandar(this.vista.codigo, this.vista.diaAlquiler);
         }
         this.vista.ocultar();
         this.callback(instancia);

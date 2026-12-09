@@ -1,6 +1,6 @@
-import mContrato from "./mContrato.js";
+import { mPrestamoEquipo } from "./mPrestamoEquipo.js";
 
-export default class mDron extends mContrato {
+export default class mDron extends mPrestamoEquipo {
   private _licenciaVuelo: boolean = false;
 
   constructor(codigo: string, diaAlquiler: number, licenciaVuelo: boolean) {

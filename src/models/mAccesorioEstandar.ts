@@ -1,6 +1,6 @@
-import mContrato from "./mContrato.js";
+import { mPrestamoEquipo } from "./mPrestamoEquipo.js";
 
-export default class mEstandar extends mContrato {
+export default class mAccesorioEstandar extends mPrestamoEquipo {
   constructor(codigo: string, diaAlquiler: number) {
     super(codigo, diaAlquiler);
   }
