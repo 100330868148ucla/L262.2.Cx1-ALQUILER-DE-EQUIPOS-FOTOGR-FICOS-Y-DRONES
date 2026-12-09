@@ -1,4 +1,4 @@
-export default class mColectivoAudiovisual {
+export class mColectivoAudiovisual {
     acumAlquiler = 0;
     acumGarantia = 0;
     acumDia = 0;

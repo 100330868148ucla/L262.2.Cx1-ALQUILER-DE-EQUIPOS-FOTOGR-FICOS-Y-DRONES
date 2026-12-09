@@ -3,7 +3,7 @@ export class mPrestamoEquipo {
     _diaAlquiler = 0;
     constructor(codigo, diaAlquiler) {
         this.codigo = codigo;
-        this.diaAlquiler = +diaAlquiler;
+        this.diaAlquiler = diaAlquiler;
     }
     get _seguroBasico() {
         return 5;

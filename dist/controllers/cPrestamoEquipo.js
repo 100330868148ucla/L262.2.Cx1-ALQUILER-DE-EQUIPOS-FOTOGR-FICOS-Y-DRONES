@@ -1,39 +1,47 @@
-import mAccesorioEstandar from "../models/mAccesorioEstandar.js";
-import mCamara from "../models/mCamara.js";
-import mDron from "../models/mDron.js";
+import { mAccesorioEstandar } from "../models/mAccesorioEstandar.js";
+import { mCamara } from "../models/mCamara.js";
+import { mDron } from "../models/mDron.js";
 export default class cPrestamoEquipo {
     vista;
-    callback = null;
+    callbackActual = null;
     constructor(vista) {
         this.vista = vista;
         this.vista.onAceptar(() => this.btAceptarOnClick());
         this.vista.onCancelar(() => this.btCancelarOnClick());
     }
     solicitarContrato(callback) {
-        this.callback = callback;
+        this.callbackActual = callback;
         this.vista.mostrar();
     }
+    crearInstanciaDesdeVista() {
+        const tipoNormalizado = this.vista.tipo
+            .trim()
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+        if (tipoNormalizado === "camara") {
+            return new mCamara(this.vista.codigo, this.vista.diaAlquiler, this.vista.accesorioLentes);
+        }
+        if (tipoNormalizado === "dron") {
+            return new mDron(this.vista.codigo, this.vista.diaAlquiler, this.vista.licenciaVuelo);
+        }
+        return new mAccesorioEstandar(this.vista.codigo, this.vista.diaAlquiler);
+    }
     btAceptarOnClick() {
-        const tipoNormalizado = this.vista.tipo.trim().toLowerCase();
-        let instancia;
-        if (tipoNormalizado === "camara" || tipoNormalizado === "cámara") {
-            instancia = new mCamara(this.vista.codigo, this.vista.diaAlquiler, this.vista.accesorioLentes);
-        }
-        else if (tipoNormalizado === "dron") {
-            instancia = new mDron(this.vista.codigo, this.vista.diaAlquiler, this.vista.licenciaVuelo);
-        }
-        else {
-            instancia = new mAccesorioEstandar(this.vista.codigo, this.vista.diaAlquiler);
-        }
+        const instancia = this.crearInstanciaDesdeVista();
         this.vista.ocultar();
-        if (this.callback) {
-            this.callback(instancia);
+        if (this.callbackActual !== null) {
+            const cb = this.callbackActual;
+            this.callbackActual = null;
+            cb(instancia);
         }
     }
     btCancelarOnClick() {
         this.vista.ocultar();
-        if (this.callback) {
-            this.callback(null);
+        if (this.callbackActual !== null) {
+            const cb = this.callbackActual;
+            this.callbackActual = null;
+            cb(null);
         }
     }
 }

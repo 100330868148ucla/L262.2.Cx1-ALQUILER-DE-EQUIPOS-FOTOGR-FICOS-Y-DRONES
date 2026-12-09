@@ -1,6 +1,6 @@
 import { mPrestamoEquipo } from "./mPrestamoEquipo.js";
 
-export default class mCamara extends mPrestamoEquipo {
+export class mCamara extends mPrestamoEquipo {
   private _accesorioLentes: boolean = false;
 
   constructor(codigo: string, diaAlquiler: number, accesorioLentes: boolean) {
@@ -17,11 +17,9 @@ export default class mCamara extends mPrestamoEquipo {
   }
 
   override tarifaDiaria(): number {
+    const tarifaBaseCamara = 18.0;
     const extraLentes = 7.0;
-    if (this._accesorioLentes) {
-      return 18.0 + extraLentes;
-    }
-    return 18.0;
+    return this._accesorioLentes ? tarifaBaseCamara + extraLentes : tarifaBaseCamara;
   }
 
   override depositoGarantia(): number {

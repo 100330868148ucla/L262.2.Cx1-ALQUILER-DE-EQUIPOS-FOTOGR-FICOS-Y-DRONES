@@ -1,4 +1,4 @@
-import mColectivoAudiovisual from "../models/mColectivoAudiovisual.js";
+import { mColectivoAudiovisual } from "../models/mColectivoAudiovisual.js";
 export default class cModuloPrestamo {
     modelo = new mColectivoAudiovisual();
     vistaMayor;

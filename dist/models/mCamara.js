@@ -1,5 +1,5 @@
 import { mPrestamoEquipo } from "./mPrestamoEquipo.js";
-export default class mCamara extends mPrestamoEquipo {
+export class mCamara extends mPrestamoEquipo {
     _accesorioLentes = false;
     constructor(codigo, diaAlquiler, accesorioLentes) {
         super(codigo, diaAlquiler);
@@ -12,11 +12,9 @@ export default class mCamara extends mPrestamoEquipo {
         return this._accesorioLentes;
     }
     tarifaDiaria() {
+        const tarifaBaseCamara = 18.0;
         const extraLentes = 7.0;
-        if (this._accesorioLentes) {
-            return 18.0 + extraLentes;
-        }
-        return 18.0;
+        return this._accesorioLentes ? tarifaBaseCamara + extraLentes : tarifaBaseCamara;
     }
     depositoGarantia() {
         return this.montoAlquiler() * 0.5;

@@ -1,6 +1,6 @@
 import { mPrestamoEquipo } from "./mPrestamoEquipo.js";
 
-export default class mColectivoAudiovisual {
+export class mColectivoAudiovisual {
   private acumAlquiler: number = 0;
   private acumGarantia: number = 0;
   private acumDia: number = 0;

@@ -1,0 +1,450 @@
+Aquí tienes el contenido completo del archivo en texto plano, organizado de forma limpia y dividido en dos partes para facilitar su lectura.
+
+---
+
+### Parte 1 (Páginas 1 a 6)
+
+Universidad Centroccidental "Lisandro Alvarado"
+Decanato de Ciencias y Tecnología
+Coordinación del Eje Curricular de Programación
+
+Decanato de Ciencias y Tecnología
+POLIMORFISMO EN POO CON TYPESCRIPT Y ARQUITECTURA MVC
+Programación I - Corte II | Eje Curricular de Programación (UCLA - DCYT)
+
+**COMPETENCIA EDUCATIVA A DESARROLLAR**
+Comprender y aplicar el pilar del Polimorfismo en la Programación Orientada a Objetos utilizando TypeScript (.ts), diseñando contratos de comportamiento mediante clases y métodos abstractos (`abstract`), sobrescritura segura (`override`), reutilización controlada (`super`) y despacho dinámico, e integrándolos limpiamente dentro de la arquitectura Modelo-Vista-Controlador (MVC) con Clase Mayor, Clase Menor, Interfaces e Inyección de Dependencias (sin el uso de arreglos).
+
+¡Hola muchachos! En la guía anterior dimos un gran paso construyendo jerarquías de clases con Herencia. Aprendimos a evitar la repetición de código mediante la relación «Es-un», a proteger atributos con `protected` y a inicializar subclases usando `super(...)`. Pero la herencia por sí sola es apenas la mitad de la historia.
+
+Hoy activamos el verdadero superpoder de las jerarquías orientadas a objetos: el Polimorfismo. Veremos cómo una Clase Mayor puede dar una única orden y lograr que cada objeto especializado responda a su manera, sin llenar el código de condicionales `if-else`. Seguiremos trabajando con TypeScript estricto (cero `any`), separación `src/` y `dist/`, arquitectura MVC con Interfaces, nomenclatura oficial `mNombreClase` e instancias individuales (sin arrays, reservados para el Corte III).
+
+#### 1. ¿Qué es el Polimorfismo en POO?
+
+La palabra polimorfismo proviene del griego *poly* (muchos) y *morphos* (formas). En Programación Orientada a Objetos, el polimorfismo es la capacidad de diferentes objetos para responder de manera distinta ante una misma orden o llamada de método.
+
+Piénsalo como un enchufe universal o un mismo botón que ejecuta acciones distintas según el dispositivo conectado:
+
+* Misma orden `animal.hablar()`: Un `mPerro` responde «¡Guau!», un `mGato` responde «¡Miau!» y un `mPajaro` responde «¡Pío!».
+* Misma orden `figura.calcularArea()`: Un `mCirculo` aplica $\Pi \cdot r^{2}$, un `mCuadrado` aplica $L \cdot L$ y un `mTriangulo` aplica $(b \cdot h)/2$.
+* Misma orden `metodo.procesarPago()`: Una `mTarjetaCredito` valida el chip y cobra comisión bancaria, una `mBilleteraQR` genera un código de confirmación y `mEfectivo` calcula el vuelto.
+
+Dentro de nuestra arquitectura MVC en TypeScript, el polimorfismo vive en el Modelo: la Clase Mayor (por ejemplo, `mCajaRegistradora`) trabaja con el tipo general de la Superclase (`mMetodoPago`), sin importarle cuál subclase concreta recibe en cada transacción.
+
+#### 2. ¿Por qué es importante aplicar Polimorfismo?
+
+* **Código Limpio (Adiós a los `if-else` rígidos):** Elimina cadenas extensas de condicionales preguntando «si es tarjeta haz esto, si es efectivo haz aquello». Cada objeto sabe ejecutar su propia lógica.
+* **Escalabilidad sin romper lo que funciona:** Si mañana la empresa agrega un nuevo medio de pago (ej. `mPagoMovil` o `mCriptomoneda`), solo creas una nueva subclase. La Clase Mayor no requiere ni una línea de cambio.
+* **Reutilización Real:** Un único método en la Clase Mayor gestiona múltiples tipos de subclases de forma uniforme.
+* **Mantenimiento Aislado:** Si cambia el porcentaje de comisión de la tarjeta de crédito, solo modificas `mTarjetaCredito.ts`; el resto del sistema permanece intacto y libre de errores colaterales.
+
+#### 3. Dos Formas de Polimorfismo: Sobrescritura vs. Sobrecarga
+
+En la literatura de POO existen dos mecanismos conocidos bajo el paraguas del polimorfismo. Es clave distinguirlos desde el principio para saber cuál domina en TypeScript:
+
+| Criterio | Sobrecarga (Overloading) | Sobrescritura (Overriding) |
+| --- | --- | --- |
+| **Momento** | Tiempo de compilación (Enlace estático). | Tiempo de ejecución (Despacho dinámico). |
+| **Ámbito** | Dentro de una misma clase. | Entre una Superclase y sus Subclases. |
+| **Firma del método** | Mismo nombre, pero distintos parámetros (cantidad o tipo). | Nombre y parámetros exactamente idénticos. |
+| **Propósito** | Ofrecer variantes de entrada para una misma operación. | Especializar o redefinir un comportamiento heredado. |
+| **Uso en TypeScript** | Limitado (se simulan firmas antes de una única implementación). | Pilar central del polimorfismo real en POO (`override`). |
+
+#### 4. Conceptos Clave para Jóvenes Programadores
+
+Para dominar el polimorfismo en TypeScript y escribir código profesional desde Programación I, existen cuatro herramientas conceptuales y sintácticas que debes manejar con soltura:
+
+##### 4.1 Clases y Métodos Abstractos (`abstract`)
+
+A veces diseñamos una Superclase que solo existe como «molde conceptual» y nunca debería instanciarse directamente. Por ejemplo, en una tienda nadie paga con un «Método de Pago genérico»; siempre paga con Tarjeta, QR o Efectivo. En esos casos marcamos la superclase con la palabra clave `abstract`.
+
+* **No se puede instanciar:** Intentar escribir `new mMetodoPago(...)` produce un error inmediato de compilación en TypeScript.
+* **Métodos abstractos sin cuerpo:** Un método `abstract` (ej. `abstract calcularComision(): number;`) solo declara su firma, sin llaves `{}`. Obliga a toda subclase concreta a programarlo.
+* **Métodos concretos compartidos:** Una clase abstracta SÍ puede tener atributos (`protected`), constructor y métodos con lógica ya implementada que heredan todas sus hijas.
+
+| Característica | Clase Concreta | Clase Abstracta (`abstract`) | Interfaz (`interface`) |
+| --- | --- | --- | --- |
+| **¿Se puede instanciar (`new`)?** | Sí. | No (solo sirve como padre). | No (solo es un contrato). |
+| **¿Tiene atributos y constructor?** | Sí. | Sí (usualmente `protected`). | No tiene implementación. |
+| **¿Tiene métodos con código?** | Todos. | Puede mezclar concretos y abstractos. | Ninguno (solo firmas). |
+| **Uso típico en MVC (Corte II)** | Subclases y Clase Mayor. | Superclase base del Modelo. | Contratos de la Vista (`IVista`). |
+
+##### 4.2 Sobrescritura Segura (`override`) y Reutilización con `super`
+
+Cuando una subclase implementa un método abstracto o redefine uno concreto del padre, usamos el modificador `override`. ¿Por qué es tan útil? Si escribes mal el nombre del método (por ejemplo, `calcularComicion` en lugar de `calcularComision`), el compilador `tsc` te avisa al instante que ese método no existe en la superclase, salvándote de errores silenciosos.
+
+Por su parte, `super` cumple dos roles fundamentales en las subclases:
+
+* `super(...)` **en el constructor:** Inicializa los atributos heredados de la superclase. Debe ejecutarse siempre ANTES de usar `this`.
+* `super.metodo()` **dentro de un `override`:** Permite aprovechar el resultado del método original del padre y extenderlo con nueva información, evitando copiar y pegar código.
+
+##### 4.3 Despacho Dinámico (Enlace Tardío) y Upcasting
+
+Cuando la Clase Mayor declara un parámetro del tipo de la Superclase, por ejemplo, `procesarPago(pago: mMetodoPago)`, está aplicando **Upcasting**: trata temporalmente a un `mTarjetaCredito` o un `mEfectivo` bajo su etiqueta general `mMetodoPago`.
+
+Al ejecutarse `pago.calcularComision()`, el motor de ejecución observa qué objeto real hay en memoria en ese instante y ejecuta la versión específica de esa subclase. A este mecanismo se le llama **Despacho Dinámico** (o Enlace Tardío), y es el corazón técnico del polimorfismo.
+
+##### 4.4 El Operador `instanceof` (Úsalo con prudencia)
+
+TypeScript permite verificar en tiempo de ejecución si un objeto pertenece a una subclase concreta mediante `pago instanceof mEfectivo`. Esto es útil únicamente cuando necesitas acceder a un método exclusivo que NO existe en la superclase (por ejemplo, `calcularVuelto()` en `mEfectivo`). Sin embargo, ten cuidado: si te encuentras escribiendo cadenas de `if (x instanceof A) else if (x instanceof B) ...`, estás rompiendo el polimorfismo; esa lógica debería estar encapsulada como un método sobrescrito dentro de cada subclase.
+
+> **HERENCIA VS. POLIMORFISMO: DOS CARAS DE LA MISMA MONEDA**
+> La Herencia construye la jerarquía padre-hijo para compartir estructura y código al definir las clases. El Polimorfismo aprovecha esa jerarquía al invocar los métodos, permitiendo que cada hijo ejecute su propio comportamiento bajo una misma llamada. Sin herencia (o interfaces), no hay polimorfismo; sin polimorfismo, la herencia pierde gran parte de su poder arquitectónico.
+
+#### 5. Notación UML para Clases Abstractas y Polimorfismo
+
+Al modelar polimorfismo con clases abstractas en un diagrama de clases UML, aplicamos dos convenciones visuales que complementan lo visto en Herencia:
+
+* **Nombre y métodos en cursiva (o estereotipo `«abstract»`):** Tanto el nombre de la superclase abstracta (`mMetodoPago`) como sus métodos abstractos (`calcularComision()`, `procesarPago()`) se escriben en cursiva.
+* **Flecha de uso polimórfico desde la Clase Mayor:** La Clase Mayor (`mCajaRegistradora`) solo apunta a la Superclase Abstracta `mMetodoPago`. No necesita líneas directas hacia las subclases, reflejando bajo acoplamiento.
+
+*(En el documento aparece un diagrama UML con: `mCajaRegistradora` [Clase Mayor] -> procesa (polimorfismo) -> `mMetodoPago` [abstract / Clase Menor], del cual heredan con `extends` las subclases `mTarjetaCredito`, `mBilleteraQR` y `mEfectivo`; y en la sección MVC: `ICajaView` [interface] <- `implements` - `vCaja` [Vista] <- inyecta - `cCaja` [Controlador]).*
+
+#### 6. Sintaxis Clave del Polimorfismo en TypeScript (`.ts`)
+
+Al llevar el diseño UML a archivos `.ts` dentro de la carpeta `src/`, recuerda estas cuatro reglas sintácticas:
+
+1. **Clase abstracta:** Se declara con `export abstract class mNombreBase { ... }`. No admite `new mNombreBase()`.
+2. **Método abstracto:** Se declara sin llaves ni cuerpo: `abstract calcularComision(): number;`. Toda subclase concreta está obligada a implementarlo.
+3. **Sobrescritura con `override`:** En cada subclase, antecede el método con `override` para garantizar coincidencia exacta de firma con el padre.
+4. **Extensión con `super`:** Usa `super(...)` en el constructor y `super.metodo()` cuando desees enriquecer el comportamiento de un método concreto del padre.
+
+
+
+---
+
+### Parte 2 (Páginas 7 a 12)
+
+#### 7. Caso Práctico Completo: Pasarela de Pagos en MVC
+
+Apliquemos todo lo aprendido en un sistema realista bajo nuestra arquitectura de Programación I. Una tienda procesa pagos de clientes a través de una caja registradora (`mCajaRegistradora`). Cada pago tiene un titular y un monto base, pero se comporta de forma distinta según el medio elegido:
+
+* **Tarjeta de Crédito (`mTarjetaCredito`):** Aplica una comisión del 3% sobre el monto base y registra los últimos 4 dígitos de la tarjeta.
+* **Billetera Digital / QR (`mBilleteraQR`):** Aplica una comisión del 1% y registra el nombre de la aplicación utilizada.
+* **Efectivo (`mEfectivo`):** No cobra comisión (0%), registra el monto entregado por el cliente y permite calcular el vuelto.
+
+Observa cómo `mCajaRegistradora` procesa todos los pagos con un único método `procesarPago(pago: mMetodoPago): void`, calculando el total recaudado y el total de comisiones sin escribir un solo `if` para preguntar de qué clase es cada objeto.
+
+##### Paso 1: El Contrato de la Vista (Interfaz)
+
+**`ICajaView.ts` — Interfaz (Contrato estricto de salida)**
+
+```ts
+export interface ICajaView {
+  reportarTransaccion(resumen: string, detalle: string, comision: number, total: number): void;
+  reportarCierreCaja(totalRecaudado: number, totalComisiones: number, cantidad: number): void;
+}
+
+```
+
+##### Paso 2: El Modelo — Superclase Abstracta y Subclases
+
+**`mMetodoPago.ts` — Superclase Abstracta (Clase Menor Base)**
+
+```ts
+export abstract class mMetodoPago {
+  protected _titular: string = "";
+  protected _monto: number = 0;
+
+  constructor(titular: string, monto: number) {
+    this.titular = titular;
+    this.monto = monto;
+  }
+
+  set titular(valor: string) {
+    this._titular = valor.trim();
+  }
+
+  get titular(): string {
+    return this._titular;
+  }
+
+  set monto(valor: number) {
+    this._monto = +valor; // Coerción numérica estricta
+  }
+
+  get monto(): number {
+    return this._monto;
+  }
+
+  // Métodos abstractos: contrato obligatorio para todas las subclases
+  abstract calcularComision(): number;
+  abstract procesarPago(): string;
+
+  // Método concreto con despacho dinámico: llama al calcularComision() de la subclase real
+  montoTotal(): number {
+    return this._monto + this.calcularComision();
+  }
+
+  // Método concreto que las subclases pueden reutilizar y extender con super
+  resumenBase(): string {
+    return `Titular: ${this._titular} | Monto base: $${this._monto.toFixed(2)}`;
+  }
+}
+
+```
+
+**`mTarjetaCredito.ts` — Subclase Concreta (Usa `abstract`, `override` y `super`)**
+
+```ts
+import { mMetodoPago } from "./mMetodoPago.js";
+
+export class mTarjetaCredito extends mMetodoPago {
+  private _ultimos4: string = "";
+
+  constructor(titular: string, monto: number, ultimos4: string) {
+    super(titular, monto); // Obligatorio antes de usar 'this'
+    this.ultimos4 = ultimos4;
+  }
+
+  set ultimos4(valor: string) {
+    this._ultimos4 = valor.trim();
+  }
+
+  get ultimos4(): string {
+    return this._ultimos4;
+  }
+
+  override calcularComision(): number {
+    return this._monto * 0.03; // 3% de comisión bancaria
+  }
+
+  override procesarPago(): string {
+    return `Tarjeta ****-${this._ultimos4} autorizada por el banco.`;
+  }
+
+  // Reutiliza resumenBase() del padre mediante super y añade el tipo de pago
+  override resumenBase(): string {
+    return `${super.resumenBase()} [Crédito]`;
+  }
+}
+
+```
+
+**`mBilleteraQR.ts` — Subclase Concreta (Especialización Digital)**
+
+```ts
+import { mMetodoPago } from "./mMetodoPago.js";
+
+export class mBilleteraQR extends mMetodoPago {
+  private _appNombre: string = "";
+
+  constructor(titular: string, monto: number, appNombre: string) {
+    super(titular, monto);
+    this.appNombre = appNombre;
+  }
+
+  set appNombre(valor: string) {
+    this._appNombre = valor.trim();
+  }
+
+  get appNombre(): string {
+    return this._appNombre;
+  }
+
+  override calcularComision(): number {
+    return this._monto * 0.01; // 1% de comisión por pasarela digital
+  }
+
+  override procesarPago(): string {
+    return `QR validado al instante vía ${this._appNombre}.`;
+  }
+}
+
+```
+
+**`mEfectivo.ts` — Subclase Concreta (Sin comisión + método propio)**
+
+```ts
+import { mMetodoPago } from "./mMetodoPago.js";
+
+export class mEfectivo extends mMetodoPago {
+  private _montoEntregado: number = 0;
+
+  constructor(titular: string, monto: number, montoEntregado: number) {
+    super(titular, monto);
+    this.montoEntregado = montoEntregado;
+  }
+
+  set montoEntregado(valor: number) {
+    this._montoEntregado = +valor;
+  }
+
+  get montoEntregado(): number {
+    return this._montoEntregado;
+  }
+
+  override calcularComision(): number {
+    return 0; // El pago en efectivo no genera comisión
+  }
+
+  calcularVuelto(): number {
+    return this._montoEntregado - this._monto;
+  }
+
+  override procesarPago(): string {
+    return `Efectivo recibido ($${this._montoEntregado.toFixed(2)}). Vuelto: $${this.calcularVuelto().toFixed(2)}.`;
+  }
+}
+
+```
+
+##### Paso 3: El Modelo — Clase Mayor Polimórfica
+
+**`mCajaRegistradora.ts` — Clase Mayor (Procesadora sin condicionales `if-else`)**
+
+```ts
+import { mMetodoPago } from "./mMetodoPago.js";
+
+export class mCajaRegistradora {
+  private acTotalRecaudado: number = 0;
+  private acComisiones: number = 0;
+  private cntTransacciones: number = 0;
+
+  // Polimorfismo puro: acepta cualquier subclase de mMetodoPago sin usar if-else
+  procesarPago(pago: mMetodoPago): void {
+    this.acComisiones += pago.calcularComision();
+    this.acTotalRecaudado += pago.montoTotal();
+    this.cntTransacciones++;
+  }
+
+  totalRecaudado(): number {
+    return this.acTotalRecaudado;
+  }
+
+  totalComisiones(): number {
+    return this.acComisiones;
+  }
+
+  cantidadTransacciones(): number {
+    return this.cntTransacciones;
+  }
+}
+
+```
+
+##### Paso 4: La Vista, el Controlador y el Ensamblaje Final
+
+**`vCaja.ts` — Vista (Implementa `ICajaView`)**
+
+```ts
+import { ICajaView } from "./ICajaView.js";
+
+export class vCaja implements ICajaView {
+  reportarTransaccion(resumen: string, detalle: string, comision: number, total: number): void {
+    console.log(`${resumen}`);
+    console.log(`  -> ${detalle} | Comisión: $${comision.toFixed(2)} | Total: $${total.toFixed(2)}`);
+  }
+
+  reportarCierreCaja(totalRecaudado: number, totalComisiones: number, cantidad: number): void {
+    console.log("========================================");
+    console.log(`Transacciones procesadas: ${cantidad}`);
+    console.log(`Total comisiones cobradas: $${totalComisiones.toFixed(2)}`);
+    console.log(`Total recaudado en caja: $${totalRecaudado.toFixed(2)}`);
+  }
+}
+
+```
+
+**`cCaja.ts` — Controlador (Inyección de Dependencias, flujo individual sin arrays)**
+
+```ts
+import { mCajaRegistradora } from "./mCajaRegistradora.js";
+import { mMetodoPago } from "./mMetodoPago.js";
+import { mTarjetaCredito } from "./mTarjetaCredito.js";
+import { mBilleteraQR } from "./mBilleteraQR.js";
+import { mEfectivo } from "./mEfectivo.js";
+import { ICajaView } from "./ICajaView.js";
+
+export class cCaja {
+  private modelo: mCajaRegistradora;
+  private vista: ICajaView;
+
+  constructor(modeloIny: mCajaRegistradora, vistaIny: ICajaView) {
+    this.modelo = modeloIny;
+    this.vista = vistaIny;
+  }
+
+  // Método auxiliar polimórfico para evitar repetir líneas en iniciar()
+  private ejecutarCobro(pago: mMetodoPago): void {
+    this.modelo.procesarPago(pago);
+    this.vista.reportarTransaccion(
+      pago.resumenBase(),
+      pago.procesarPago(),
+      pago.calcularComision(),
+      pago.montoTotal()
+    );
+  }
+
+  iniciar(): void {
+    // 1. Instanciamos objetos individuales (tipados polimórficamente como mMetodoPago)
+    const pago1: mMetodoPago = new mTarjetaCredito("María Silva", 100, "4582");
+    const pago2: mMetodoPago = new mBilleteraQR("Pedro León", 50, "PagoYa");
+    const pago3: mMetodoPago = new mEfectivo("Sofía Díaz", 40, 50);
+
+    // 2. Procesamos cada instancia usando la misma orden polimórfica
+    this.ejecutarCobro(pago1);
+    this.ejecutarCobro(pago2);
+    this.ejecutarCobro(pago3);
+
+    // 3. Reporte global final desde la Clase Mayor
+    this.vista.reportarCierreCaja(
+      this.modelo.totalRecaudado(),
+      this.modelo.totalComisiones(),
+      this.modelo.cantidadTransacciones()
+    );
+  }
+}
+
+```
+
+**`index.ts` — Punto de Entrada (Ensamblaje de Dependencias)**
+
+```ts
+import { mCajaRegistradora } from "./mCajaRegistradora.js";
+import { vCaja } from "./vCaja.js";
+import { cCaja } from "./cCaja.js";
+
+const modelo = new mCajaRegistradora();
+const vista = new vCaja();
+const controlador = new cCaja(modelo, vista);
+controlador.iniciar();
+
+```
+
+**Salida esperada en consola — Resultado del Despacho Dinámico**
+
+```text
+Titular: María Silva | Monto base: $100.00 [Crédito]
+  -> Tarjeta ****-4582 autorizada por el banco. | Comisión: $3.00 | Total: $103.00
+Titular: Pedro León | Monto base: $50.00
+  -> QR validado al instante vía PagoYa. | Comisión: $0.50 | Total: $50.50
+Titular: Sofía Díaz | Monto base: $40.00
+  -> Efectivo recibido ($50.00). Vuelto: $10.00. | Comisión: $0.00 | Total: $40.00
+========================================
+Transacciones procesadas: 3
+Total comisiones cobradas: $3.50
+Total recaudado en caja: $193.50
+
+```
+
+#### 8. Errores Comunes al Iniciar con Polimorfismo
+
+| Error frecuente | ¿Por qué ocurre? | ¿Cómo corregirlo? |
+| --- | --- | --- |
+| `new mMetodoPago(...)` | Una clase marcada como `abstract` no puede instanciarse directamente. | Instancia siempre una subclase concreta (ej. `new mEfectivo(...)`). |
+| Olvidar un método `abstract` | La subclase hereda un contrato obligatorio que dejó sin implementar. | Declara el método faltante en la subclase usando `override`. |
+| Abusar de `instanceof` | Se escribe `if/else` preguntando el tipo dentro de la Clase Mayor. | Mueve la lógica específica a un método sobrescrito en cada subclase. |
+| Omitir `override` o `super()` | Errores de tipeo en nombres de métodos o fallo al usar `this` antes de `super()`. | Escribe siempre `super(...)` primero en el constructor y usa `override` al redefinir. |
+
+#### 9. Reglas de Oro para el Corte II
+
+1. **El Modelo sigue siendo ciego:** Ni la superclase abstracta, ni las subclases, ni la Clase Mayor usan `console.log()` o `document.getElementById()`. Toda salida pasa por la Vista mediante su Interfaz.
+2. **Nomenclatura estricta en `.ts`:** Todas las clases del Modelo inician con «m» minúscula seguida de PascalCase (ej. `mMetodoPago`, `mEfectivo`, `mCajaRegistradora`). Importa siempre con extensión `.js` en módulos ES6.
+3. **Diseña para el cambio, no con `if-else`:** Si tu Clase Mayor necesita preguntar de qué subclase es un objeto para calcular un valor, detente y convierte ese cálculo en un método polimórfico.
+4. **Cero `any` y cero arrays:** Usa tipado estricto apoyándote en la Superclase (ej. `pago: mMetodoPago`) y procesa las instancias de forma individual hasta abordar arreglos en el Corte III.
+
+> **REFLEXIÓN DE CIERRE**
+> «El polimorfismo es el arte de programar pensando en qué deben hacer los objetos, no en cómo lo hace cada uno. Cuando dominas este pilar, tu software deja de ser rígido y comienza a crecer con elegancia.»
+> 
+>

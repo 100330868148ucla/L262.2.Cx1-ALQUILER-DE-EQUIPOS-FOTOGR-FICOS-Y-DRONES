@@ -4,7 +4,7 @@ export abstract class mPrestamoEquipo {
 
   constructor(codigo: string, diaAlquiler: number) {
     this.codigo = codigo;
-    this.diaAlquiler = +diaAlquiler;
+    this.diaAlquiler = diaAlquiler;
   }
 
   protected get _seguroBasico(): number {

@@ -1,6 +1,6 @@
 import { mPrestamoEquipo } from "./mPrestamoEquipo.js";
 
-export default class mDron extends mPrestamoEquipo {
+export class mDron extends mPrestamoEquipo {
   private _licenciaVuelo: boolean = false;
 
   constructor(codigo: string, diaAlquiler: number, licenciaVuelo: boolean) {
@@ -18,10 +18,7 @@ export default class mDron extends mPrestamoEquipo {
 
   override tarifaDiaria(): number {
     const tarifaBaseDron = 22.0;
-    if (this._licenciaVuelo) {
-      return tarifaBaseDron * (1 - 0.15);
-    }
-    return tarifaBaseDron;
+    return this._licenciaVuelo ? tarifaBaseDron * 0.85 : tarifaBaseDron;
   }
 
   override depositoGarantia(): number {

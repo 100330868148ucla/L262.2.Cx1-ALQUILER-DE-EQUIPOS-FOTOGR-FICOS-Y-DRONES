@@ -1,4 +1,4 @@
-import mColectivoAudiovisual from "../models/mColectivoAudiovisual.js";
+import { mColectivoAudiovisual } from "../models/mColectivoAudiovisual.js";
 import { iModuloPrestamo } from "../interfaces/iModuloPrestamo.js";
 import cPrestamoEquipo from "./cPrestamoEquipo.js";
 
